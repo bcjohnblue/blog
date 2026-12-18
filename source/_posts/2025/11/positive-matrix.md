@@ -232,7 +232,7 @@ $$
 
 <img src="quadratic_bowl_main.png" width="500">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/09/quadratic_function/greater-0.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/09/quadratic_function/greater-0.py)
 
 這種碗狀的幾何圖形對應到的即是 **正定矩陣(Positive definite matrix)**：$A > 0$
 
@@ -247,7 +247,7 @@ $$
 
 <img src="quadratic_inverted_bowl.png" width="500">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/09/quadratic_function/lower-0.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/09/quadratic_function/lower-0.py)
 
 這種倒過來碗狀的幾何圖形對應到的即是 [負定矩陣(Negative definite matrix)](https://zh.wikipedia.org/zh-tw/%E6%AD%A3%E5%AE%9A%E7%9F%A9%E9%98%B5#%E8%B4%9F%E5%AE%9A%E3%80%81%E5%8D%8A%E5%AE%9A%E5%8F%8A%E4%B8%8D%E5%AE%9A%E7%9F%A9%E9%98%B5)：$A < 0$
 
@@ -262,7 +262,7 @@ $$
 
 <img src="quadratic_bowl_semidefinite.png" width="500">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/09/quadratic_function/greater-equal-0.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/09/quadratic_function/greater-equal-0.py)
 
 這種彩帶狀的幾何圖形對應到的即是 **半正定矩陣(Positive semi-definite matrix)**：$A \geq 0$
 
@@ -277,7 +277,7 @@ $$
 
 <img src="quadratic_inverted_bowl_semidefinite.png" width="500">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/09/quadratic_function/lower-equal-0.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/09/quadratic_function/lower-equal-0.py)
 
 這種拱橋的幾何圖形對應到的即是 [半負定矩陣(Negative semi-definite matrix)](https://zh.wikipedia.org/zh-tw/%E6%AD%A3%E5%AE%9A%E7%9F%A9%E9%98%B5#%E8%B4%9F%E5%AE%9A%E3%80%81%E5%8D%8A%E5%AE%9A%E5%8F%8A%E4%B8%8D%E5%AE%9A%E7%9F%A9%E9%98%B5)：$A \leq 0$
 
@@ -291,7 +291,7 @@ $$
 
 <img src="quadratic_saddle.gif" width="500">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/09/quadratic_function/ambiguous.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/09/quadratic_function/ambiguous.py)
 
 這種馬鞍的幾何圖形對應到的即是 [不定矩陣(Indefinite matrix)](https://zh.wikipedia.org/zh-tw/%E6%AD%A3%E5%AE%9A%E7%9F%A9%E9%98%B5#%E8%B4%9F%E5%AE%9A%E3%80%81%E5%8D%8A%E5%AE%9A%E5%8F%8A%E4%B8%8D%E5%AE%9A%E7%9F%A9%E9%98%B5)
 

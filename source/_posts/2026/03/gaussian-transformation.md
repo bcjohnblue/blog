@@ -238,7 +238,7 @@ $$
 
 <img src="./gaussian_2d_normalize.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension-transform.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension-transform.py)
 
 將這個高斯分佈進行仿射變換：
 
@@ -250,7 +250,7 @@ $$
 
 <img src="./gaussian_2d_transformation.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension-transform.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension-transform.py)
 
 我們知道高斯分佈的平移是藉由 $\mathbf{b}$ 決定的，所以往右上平移各一單位的數學表示為：
 
