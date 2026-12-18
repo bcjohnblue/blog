@@ -49,7 +49,7 @@ $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\righ
 
 <img src="./gaussian_1d.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/one-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/one-dimension.py)
 
 從圖中可以看出 **均值 $\mu$** 決定分布的中心位置，而 **標準差 $\sigma^2$** 決定分布的寬度，值越大分布就越寬
 
@@ -65,7 +65,7 @@ $$f(x) = \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{x^2}{2}\right)$$
 
 <img src="./gaussian_1d_normal.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/one-dimension-normal.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/one-dimension-normal.py)
 
 ## 二維高斯分布
 
@@ -121,7 +121,7 @@ $$
 
 <img src="./gaussian_2d_mu.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension.py)
 
 #### 2. 等方差（$\sigma_x = \sigma_y = \sigma$）
 
@@ -142,7 +142,7 @@ $$
 
 <img src="./gaussian_2d_circle.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension.py)
 
 #### 3. 獨立變數 ($\rho = 0$)
 
@@ -167,7 +167,7 @@ $$f(x, y) = f_x(x) \cdot f_y(y) = \frac{1}{\sqrt{2\pi\sigma_x^2}} \exp\left(-\fr
 
 <img src="./gaussian_2d_indepedent.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension.py)
 
 #### 4. 變異數 ($\sigma$)
 
@@ -175,7 +175,7 @@ $$f(x, y) = f_x(x) \cdot f_y(y) = \frac{1}{\sqrt{2\pi\sigma_x^2}} \exp\left(-\fr
 
 <img src="./gaussian_2d_sigma.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension.py)
 
 #### 5. 相關係數 ($\rho$)
 
@@ -183,7 +183,7 @@ $$f(x, y) = f_x(x) \cdot f_y(y) = \frac{1}{\sqrt{2\pi\sigma_x^2}} \exp\left(-\fr
 
 <img src="./gaussian_2d_rho_0.8.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/two-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/two-dimension.py)
 
 ## 三維高斯分布
 
@@ -239,7 +239,7 @@ $$
 
 <img src="./gaussian_3d_mu_y_2.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/three-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/three-dimension.py)
 
 #### 2. 等方差（$\sigma_x = \sigma_y = \sigma_z = \sigma$）
 
@@ -261,7 +261,7 @@ $$
 
 <img src="./gaussian_3d_sphere.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/three-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/three-dimension.py)
 
 #### 3. 獨立變數
 
@@ -287,7 +287,7 @@ $$f(x, y, z) = f_x(x) \cdot f_y(y) \cdot f_z(z)$$
 
 <img src="./gaussian_3d_sigma_y_2.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/three-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/three-dimension.py)
 
 #### 3. 變數之間有相關性
 
@@ -309,7 +309,7 @@ $$
 
 <img src="./gaussian_3d_rotate.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/03/gaussian/three-dimension.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/03/gaussian/three-dimension.py)
 
 ## 多維高斯分布
 
