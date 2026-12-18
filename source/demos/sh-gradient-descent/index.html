@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用梯度下降學出球諧係數</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #f7f7f8;
+    --border: #e2e2e6;
+    --text: #222;
+    --muted: #777;
+    --accent: #E63946;
+    --accent2: #457B9D;
+    --r: #d94a4a; --g: #3aa35c; --b: #3f7ad6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 12px 14px 18px; }
+  h1 { font-size: 17px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+
+  /* 依容器寬度自動決定一欄或兩欄，嵌在文章的 iframe 裡也能正確排版 */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .panel h2 { font-size: 14px; margin: 0 0 8px; font-weight: 600; }
+
+  .spheres { display: flex; gap: 8px; justify-content: space-around; flex-wrap: wrap; }
+  .sphere { text-align: center; flex: 1 1 130px; max-width: 280px; min-width: 130px; }
+  .sphere canvas { width: 100%; max-width: 260px; aspect-ratio: 1; display: block; margin: 0 auto;
+    cursor: grab; touch-action: none; border-radius: 50%; }
+  .sphere canvas:active { cursor: grabbing; }
+  .sphere .cap { font-size: 13px; margin-top: 6px; }
+  .sphere .cap b { display: block; font-size: 14px; }
+  .hint { color: var(--muted); font-size: 12px; }
+
+  .camera { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; margin-top: 10px; }
+  .swatches { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .sw i { display: inline-block; width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--border); }
+  .sw code { font-size: 11px; color: var(--muted); }
+
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 14px; }
+  .controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 2px; }
+  .controls label > span { display: flex; justify-content: space-between; }
+  .controls label > span output { color: var(--text); font-variant-numeric: tabular-nums; }
+  select, input[type=number] { font: inherit; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); }
+  input[type=range] { width: 100%; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .check { display: flex !important; flex-direction: row !important; align-items: center; gap: 6px; color: var(--text) !important; }
+
+  .buttons { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.small { padding: 3px 10px; font-size: 12px; }
+
+  .status { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .stat { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+  .stat .k { font-size: 11px; color: var(--muted); }
+  .stat .v { font-size: 16px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .banner { display: none; margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: #e8f5ec; color: #1f6b3a; font-size: 13px; }
+  .banner.show { display: block; }
+
+  canvas.chart { width: 100%; display: block; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+  #lossChart { height: 190px; }
+  #coeffChart { height: 170px; cursor: crosshair; }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>用梯度下降學出一顆高斯的球諧係數</h1>
+  <p class="sub">左邊是這顆高斯「從每個方向看過去」的真實顏色，右邊是目前的係數渲染出來的顏色。按下「開始」，看係數怎麼從全 0 一步步被照片推到與真實一致</p>
+
+  <div class="grid">
+    <!-- 左：兩顆球 + 相機 -->
+    <section class="panel">
+      <div class="spheres">
+        <div class="sphere">
+          <canvas id="truthCanvas" width="256" height="256"></canvas>
+          <div class="cap"><b>真實顏色</b><span class="hint">小點 = 訓練用的觀看方向（照片），點一下小點可選取那張照片</span></div>
+        </div>
+        <div class="sphere">
+          <canvas id="learnCanvas" width="256" height="256"></canvas>
+          <div class="cap"><b>目前學到的顏色</b><span class="hint">由目前的球諧係數渲染</span></div>
+        </div>
+      </div>
+      <p class="hint" style="text-align:center;margin:6px 0 0">按住拖曳任一顆球可以旋轉（兩顆同步）。球面上一點的顏色 = 相機從那個方向看這顆高斯時看到的顏色</p>
+
+      <div class="camera">
+        <label for="camAz" style="font-size:12px;color:var(--muted)">相機繞行角度</label>
+        <input type="range" id="camAz" min="0" max="360" value="300" step="1">
+        <span style="font-size:12px;color:var(--muted)">或逐張看照片</span>
+        <div class="row">
+          <button id="btnPrevView" class="small">◀ 上一個點</button>
+          <span id="viewLabel" class="hint" style="min-width: 9em; text-align: center;">尚未選取</span>
+          <button id="btnNextView" class="small">下一個點 ▶</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted)">從這個方向看</span>
+        <div class="swatches">
+          <div class="sw"><i id="swTruth"></i><span>真實<br><code id="swTruthV"></code></span></div>
+          <div class="sw"><i id="swLearn"></i><span>學到<br><code id="swLearnV"></code></span></div>
+          <div class="sw"><span class="hint" id="swNote">圖上白色圓圈 = 這個相機方向</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右：控制 -->
+    <section class="panel">
+      <h2>訓練設定</h2>
+      <div class="controls">
+        <label>真實顏色函數
+          <select id="truthSel">
+            <option value="plastic">塑膠：底色 + 一個白色高光</option>
+            <option value="metal">金屬：兩個不同顏色的高光</option>
+            <option value="carpaint">車漆：顏色隨角度漸變 + 高光</option>
+            <option value="matte">霧面：每個方向都同色</option>
+            <option value="sharp">尖銳高光：第 3 階表達不了的例子</option>
+          </select>
+        </label>
+        <label>訓練用的照片數（觀看方向）
+          <select id="viewsSel">
+            <option>2</option><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option>
+          </select>
+        </label>
+        <label style="grid-column: 1 / -1;">最高階數 L（係數數 = (L+1)² 個基底 × RGB 三個通道）
+          <select id="degSel">
+            <option value="0">L = 0（1 × 3 = 3 個係數，只有底色）</option>
+            <option value="1">L = 1（4 × 3 = 12 個係數）</option>
+            <option value="2">L = 2（9 × 3 = 27 個係數）</option>
+            <option value="3" selected>L = 3（16 × 3 = 48 個係數，3DGS 的設定）</option>
+          </select>
+        </label>
+        <label><span>學習率 <output id="lrOut"></output></span>
+          <input type="range" id="lrRange" min="0" max="100" value="60">
+        </label>
+      </div>
+      <div class="buttons">
+        <button class="primary" id="btnRun">開始</button>
+        <button id="btnStep">單步</button>
+        <button id="btnReset">重置</button>
+      </div>
+      <div class="banner" id="banner"></div>
+    </section>
+
+    <!-- 損失 -->
+    <section class="panel">
+      <h2>訓練狀態</h2>
+      <div class="status">
+        <div class="stat"><div class="k">迭代次數</div><div class="v" id="stIter">0</div></div>
+        <div class="stat"><div class="k">使用的階數</div><div class="v" id="stDeg">第 0 階</div></div>
+        <div class="stat"><div class="k">損失（均方誤差）</div><div class="v" id="stLoss">–</div></div>
+      </div>
+      <canvas class="chart" id="lossChart"></canvas>
+      <div class="legend"><span><i style="background:var(--accent)"></i>損失（對數座標）</span></div>
+    </section>
+
+    <!-- 係數 -->
+    <section class="panel">
+      <h2>球諧係數（即時，共 <span id="coeffCount">48</span> 個）</h2>
+      <canvas class="chart" id="coeffChart"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--r)"></i>R 通道</span><span><i style="background:var(--g)"></i>G 通道</span><span><i style="background:var(--b)"></i>B 通道</span>
+        <span><i style="background:#ccc"></i>灰色 = 超過設定的最高階數，未使用</span>
+        <span>滑鼠移到長條上可以看數值</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ============================================================
+ * 1. 球諧基底（第 0 到 3 階共 16 個，實數形式）
+ *    與系列文章第一篇的明確式、常數完全一致
+ *    索引順序：ℓ=0: [0]；ℓ=1: [1..3] = (m=-1,0,1)；ℓ=2: [4..8]；ℓ=3: [9..15]
+ * ============================================================ */
+const NB = 16;
+function shBasis(x, y, z, out) {
+  const xx = x * x, yy = y * y, zz = z * z, xy = x * y, yz = y * z, xz = x * z;
+  out[0] = 0.282095;
+  out[1] = 0.488603 * y;
+  out[2] = 0.488603 * z;
+  out[3] = 0.488603 * x;
+  out[4] = 1.092548 * xy;
+  out[5] = 1.092548 * yz;
+  out[6] = 0.315392 * (3 * zz - 1);
+  out[7] = 1.092548 * xz;
+  out[8] = 0.546274 * (xx - yy);
+  out[9] = 0.590044 * y * (3 * xx - yy);
+  out[10] = 2.890611 * xy * z;
+  out[11] = 0.457046 * y * (5 * zz - 1);
+  out[12] = 0.373176 * z * (5 * zz - 3);
+  out[13] = 0.457046 * x * (5 * zz - 1);
+  out[14] = 1.445306 * z * (xx - yy);
+  out[15] = 0.590044 * x * (xx - 3 * yy);
+  return out;
+}
+const degreeCount = L => (L + 1) * (L + 1);   // 1, 4, 9, 16
+
+/* ============================================================
+ * 2. 真實顏色函數：輸入方向 d，輸出 [r, g, b]
+ *    刻意都不是球諧函數，所以第 3 階會留下一點殘差
+ * ============================================================ */
+/* norm：把向量除以自己的長度，變成單位向量；dot：內積 */
+const norm = v => { const length = Math.hypot(v[0], v[1], v[2]); return [v[0] / length, v[1] / length, v[2] / length]; };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/* 變數命名刻意和 Learn OpenGL「Basic Lighting」教學中的 Specular Lighting 一節一致：
+ *   float spec = pow(max(dot(viewDir, reflectDir), 0.0), 32);
+ *   vec3 specular = specularStrength * spec * lightColor;
+ * 這裡的 viewDir 就是觀看方向 d、reflectDir 是固定的高光方向，
+ * ambient + diffuse 則簡化成一組固定的 objectColor */
+const reflectDir = norm([0.55, -0.35, 0.75]);
+const reflectDir2 = norm([-0.7, 0.4, 0.3]);
+const addSpecular = (objectColor, specularStrength, spec, lightColor) =>
+  objectColor.map((c, i) => c + specularStrength * spec * lightColor[i]);
+
+const TRUTHS = {
+  matte: viewDir => [0.85, 0.35, 0.25],
+  /* 所有真值的每個通道都控制在 0 到 1 之間，畫出來的顏色才不會被截掉、和訓練看到的數值一致 */
+  plastic: viewDir => {
+    const objectColor = [0.08, 0.12, 0.45];
+    const lightColor = [0.9, 0.85, 0.55];
+    const spec = Math.pow(Math.max(dot(viewDir, reflectDir), 0.0), 4);   // 寬的光澤（半寬約 35°），第 3 階以內能表達大部分
+    return addSpecular(objectColor, 1.0, spec, lightColor);
+  },
+  metal: viewDir => {
+    const objectColor = [0.08, 0.08, 0.1];
+    const spec = Math.pow(Math.max(dot(viewDir, reflectDir), 0.0), 4);
+    const spec2 = Math.pow(Math.max(dot(viewDir, reflectDir2), 0.0), 4);
+    return addSpecular(addSpecular(objectColor, 1.0, spec, [0.9, 0.7, 0.3]), 1.0, spec2, [0.2, 0.75, 0.9]);
+  },
+  carpaint: viewDir => {
+    const t = (viewDir[2] + 1) / 2;                 // z 由下到上，暗紅 → 橘
+    const objectColor = [0.55 + 0.3 * t, 0.05 + 0.45 * t, 0.05];
+    const spec = Math.pow(Math.max(dot(viewDir, reflectDir), 0.0), 6);
+    return addSpecular(objectColor, 1.0, spec, [0.15, 0.5, 0.6]);
+  },
+  sharp: viewDir => {
+    const objectColor = [0.08, 0.12, 0.45];
+    const lightColor = [0.9, 0.85, 0.55];
+    const spec = Math.pow(Math.max(dot(viewDir, reflectDir), 0.0), 80);  // 很尖的高光（半寬約 8°）：高頻成分多，第 3 階以內表達不了
+    return addSpecular(objectColor, 1.0, spec, lightColor);
+  },
+};
+
+/* ============================================================
+ * 3. 訓練器：資料、損失、梯度、更新
+ * ============================================================ */
+const state = {
+  truth: 'plastic', numViews: 64, maxDegree: 3,
+  lr: 3, stepsPerFrame: 1,     // 每一幀跑幾步：固定 1，約 5 秒收斂，看得清楚過程
+  running: false, converged: false, diverged: false,
+  viewIndex: null,          // 目前選取的照片（訓練用的觀看方向）索引；null = 用相機繞行角度
+};
+
+const trainer = {
+  views: [],                 // { d, basis: Float32Array(16), target: [r,g,b] }
+  coeffs: new Float32Array(48),
+  grad: new Float32Array(48),
+  step: 0, losses: [],
+
+  reset() {
+    this.views = fibonacciSphere(state.numViews).map(d => {
+      return { d, basis: shBasis(d[0], d[1], d[2], new Float32Array(NB)), target: TRUTHS[state.truth](d) };
+    });
+    this.coeffs.fill(0);
+    this.grad.fill(0);
+    this.step = 0;
+    this.losses = [];
+    state.converged = false;
+    state.diverged = false;
+    this.updateCurvature();
+  },
+
+  /* 損失函數的最大曲率 λmax（Hessian = (2/N) Σ b bᵀ 的最大特徵值，用冪迭代算）
+   * 純梯度下降要穩定，學習率必須小於 2/λmax；照片很少、階數很高時 λmax 會變大
+   * 以「最高階數全部開放」的情況計算，只用來決定學習率滑桿的預設值 */
+  lrMax: Infinity,
+  updateCurvature() {
+    const nActive = degreeCount(state.maxDegree), N = this.views.length;
+    let v = new Float64Array(nActive).fill(1 / Math.sqrt(nActive)), lambda = 0;
+    for (let it = 0; it < 50; it++) {
+      const hv = new Float64Array(nActive);
+      for (const vw of this.views) {
+        let dot = 0;
+        for (let k = 0; k < nActive; k++) dot += vw.basis[k] * v[k];
+        for (let k = 0; k < nActive; k++) hv[k] += 2 * dot * vw.basis[k] / N;
+      }
+      let norm = 0;
+      for (let k = 0; k < nActive; k++) norm += hv[k] * hv[k];
+      norm = Math.sqrt(norm);
+      if (norm < 1e-12) break;
+      lambda = norm;
+      for (let k = 0; k < nActive; k++) v[k] = hv[k] / norm;
+    }
+    this.lrMax = lambda > 0 ? 1.9 / lambda : Infinity;
+  },
+
+  /* 預測某方向、某通道的顏色：只用目前開放的係數 */
+  predict(basis, c, nActive) {
+    let s = 0;
+    const o = c * NB;
+    for (let k = 0; k < nActive; k++) s += this.coeffs[o + k] * basis[k];
+    return s;
+  },
+
+  loss() {
+    const nActive = degreeCount(state.maxDegree);
+    let sum = 0;
+    for (const vw of this.views)
+      for (let c = 0; c < 3; c++) { const r = this.predict(vw.basis, c, nActive) - vw.target[c]; sum += r * r; }
+    return sum / (this.views.length * 3);
+  },
+
+  /* 一步梯度下降。展開式對係數是線性的，所以
+   *   ∂L/∂c_k = (2/N) Σ_i (預測_i − 真實_i) · Y_k(d_i)
+   * 就是「殘差 × 基底」再平均 */
+  doStep() {
+    const nActive = degreeCount(state.maxDegree);
+    const N = this.views.length;
+    this.grad.fill(0);
+    let sum = 0;
+    for (const vw of this.views) {
+      for (let c = 0; c < 3; c++) {
+        const r = this.predict(vw.basis, c, nActive) - vw.target[c];
+        sum += r * r;
+        const o = c * NB;
+        for (let k = 0; k < nActive; k++) {
+          this.grad[o + k] += (2 * r * vw.basis[k]) / N;      // 殘差 × 基底值，累加到第 k 個係數的梯度
+        }
+      }
+    }
+    this.losses.push(sum / (N * 3));
+    this.step++;
+
+    /* 純梯度下降：往負梯度方向走 lr 倍 */
+    for (let c = 0; c < 3; c++) for (let k = 0; k < nActive; k++) {
+      const i = c * NB + k; this.coeffs[i] -= state.lr * this.grad[i];   // state.lr 是學習率（滑桿的值）
+    }
+
+    /* 收斂判定：最近 300 步損失下降不到 1% */
+    const L = this.losses.length;
+    if (L > 300) {
+      const a = this.losses[L - 301], b = this.losses[L - 1];
+      if ((a - b) < 0.01 * Math.max(a, 1e-9)) state.converged = true;
+    }
+    if (this.step >= 20000) state.converged = true;
+    if (!Number.isFinite(this.losses[L - 1])) { state.converged = true; state.diverged = true; }
+  },
+};
+
+/* 在整顆球面上均勻撒 n 個方向（費氏螺旋，Fibonacci sphere）
+ * z 由上到下等距遞減，讓每個點分到的球面面積相同；方位角每次前進一個黃金角（約 137.5°），
+ * 點永遠不會排成一列，從北極到南極繞出一條均勻的螺旋
+ * 對應 Marques et al. 2013, "Spherical Fibonacci Point Sets for Illumination Integrals" 的 Eq. (4)：
+ * theta_j = arccos(1 - (2j+1)/N), phi_j = 2 pi j / Phi；此處取 z = cos theta，方位角改用等價的黃金角寫法
+ * https://people.irisa.fr/Mickael.Ribardiere/articles/2013/CGF_SF.pdf */
+function fibonacciSphere(n) {
+  const pts = [], goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const z = 1 - (2 * i + 1) / n;
+    const r = Math.sqrt(Math.max(0, 1 - z * z));
+    const phi = goldenAngle * i;
+    pts.push([r * Math.cos(phi), r * Math.sin(phi), z]);
+  }
+  return pts;
+}
+
+/* ============================================================
+ * 4. 繪製：球、損失曲線、係數長條圖
+ * ============================================================ */
+const truthCanvas = document.getElementById('truthCanvas');
+const learnCanvas = document.getElementById('learnCanvas');
+const CANVAS_SIZE = truthCanvas.width;                  // 256
+const tctx = truthCanvas.getContext('2d');
+const lctx = learnCanvas.getContext('2d');
+const truthImg = tctx.createImageData(CANVAS_SIZE, CANVAS_SIZE);
+const learnImg = lctx.createImageData(CANVAS_SIZE, CANVAS_SIZE);
+
+/* 旋轉矩陣 M：把螢幕法向量 n = (右, 上, 朝觀者) 對應到世界方向 d
+ * 初始：世界 x = 螢幕右、世界 z = 螢幕上、世界 y = 螢幕內側 */
+let M = [1, 0, 0,  0, 0, -1,  0, 1, 0];  // row-major，d = M · n
+const applyM = (n) => [
+  M[0] * n[0] + M[1] * n[1] + M[2] * n[2],
+  M[3] * n[0] + M[4] * n[1] + M[5] * n[2],
+  M[6] * n[0] + M[7] * n[1] + M[8] * n[2],
+];
+const applyMT = (d) => [
+  M[0] * d[0] + M[3] * d[1] + M[6] * d[2],
+  M[1] * d[0] + M[4] * d[1] + M[7] * d[2],
+  M[2] * d[0] + M[5] * d[1] + M[8] * d[2],
+];
+const matMul = (A, B) => {
+  const C = new Array(9);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++)
+    C[i * 3 + j] = A[i * 3] * B[j] + A[i * 3 + 1] * B[3 + j] + A[i * 3 + 2] * B[6 + j];
+  return C;
+};
+const rotY = a => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, s,  0, 1, 0,  -s, 0, c]; };
+const rotX = a => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0,  0, c, -s,  0, s, c]; };
+
+/* 每個像素的基底快取：旋轉不變時，學習球每幀只需 48 個乘加 / 像素 */
+const pixBasis = new Float32Array(CANVAS_SIZE * CANVAS_SIZE * NB);
+const pixShade = new Float32Array(CANVAS_SIZE * CANVAS_SIZE);   // 0 = 圓外
+const pixDir = new Float32Array(CANVAS_SIZE * CANVAS_SIZE * 3);
+function rebuildPixelCache() {
+  const tmp = new Float32Array(NB);
+  for (let py = 0; py < CANVAS_SIZE; py++) {                                  // 逐列
+    for (let px = 0; px < CANVAS_SIZE; px++) {                                // 逐行
+      const i = py * CANVAS_SIZE + px;                                        // 這個像素在一維陣列中的編號
+      const sx = (px + 0.5) / CANVAS_SIZE * 2 - 1;                            // 像素 → [-1, 1] 的螢幕 x
+      const sy = 1 - (py + 0.5) / CANVAS_SIZE * 2;                            // 像素 → [-1, 1] 的螢幕 y（往上為正）
+      const rr = sx * sx + sy * sy;
+      if (rr > 1) { pixShade[i] = 0; continue; }                              // 圓外：亮度設 0 當作「不屬於球」的記號
+      const sz = Math.sqrt(1 - rr);                                           // 補出第三個分量，得到法向量
+      const d = applyM([sx, sy, sz]);                                         // 乘上旋轉矩陣，變成世界方向
+      pixDir[i * 3] = d[0];                                                   // 方向的 x 分量
+      pixDir[i * 3 + 1] = d[1];                                               // 方向的 y 分量
+      pixDir[i * 3 + 2] = d[2];                                               // 方向的 z 分量
+      shBasis(d[0], d[1], d[2], tmp);                                         // 算出這個方向的 16 個基底值，暫存在 tmp
+      for (let k = 0; k < NB; k++) {
+        pixBasis[i * NB + k] = tmp[k];                                        // 第 i 個像素的第 k 個基底值
+      }
+      pixShade[i] = 0.72 + 0.28 * sz;                                         // 亮度係數：球心 1.0 原色、邊緣 0.72 稍暗，做出立體感
+    }
+  }
+  truthDirty = true;
+}
+let truthDirty = true;
+
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+
+function drawTruthSphere() {
+  const data = truthImg.data;
+  const fn = TRUTHS[state.truth];
+  for (let i = 0; i < CANVAS_SIZE * CANVAS_SIZE; i++) {
+    const sh = pixShade[i], o = i * 4;
+    if (sh === 0) { data[o + 3] = 0; continue; }
+    const col = fn([pixDir[i * 3], pixDir[i * 3 + 1], pixDir[i * 3 + 2]]);
+    data[o] = clamp01(col[0]) * sh * 255; data[o + 1] = clamp01(col[1]) * sh * 255; data[o + 2] = clamp01(col[2]) * sh * 255; data[o + 3] = 255;
+  }
+  tctx.putImageData(truthImg, 0, 0);
+  /* 訓練視角小點 */
+  tctx.fillStyle = 'rgba(255,255,255,0.9)'; tctx.strokeStyle = 'rgba(0,0,0,0.5)'; tctx.lineWidth = 1;
+  for (const vw of trainer.views) {
+    const n = applyMT(vw.d);
+    if (n[2] <= 0.02) continue;
+    const x = (n[0] + 1) / 2 * CANVAS_SIZE, y = (1 - n[1]) / 2 * CANVAS_SIZE;
+    tctx.beginPath(); tctx.arc(x, y, 2.6, 0, Math.PI * 2); tctx.fill(); tctx.stroke();
+  }
+  drawCameraMarker(tctx);
+  truthDirty = false;
+}
+
+function drawLearnSphere() {
+  const data = learnImg.data;                      // 學習球的像素資料（RGBA）
+  const C = trainer.coeffs;                        // 目前的 48 個係數
+  const nActive = degreeCount(state.maxDegree);    // 設定的最高階數對應的基底數（1、4、9 或 16）
+  for (let i = 0; i < CANVAS_SIZE * CANVAS_SIZE; i++) {
+    const sh = pixShade[i], o = i * 4;
+    if (sh === 0) { data[o + 3] = 0; continue; }
+    const b = i * NB;
+    let r = 0, g = 0, bl = 0;
+    for (let k = 0; k < nActive; k++) {
+      const y = pixBasis[b + k];
+      r += C[k] * y; g += C[NB + k] * y; bl += C[2 * NB + k] * y;
+    }
+    data[o] = clamp01(r) * sh * 255; data[o + 1] = clamp01(g) * sh * 255; data[o + 2] = clamp01(bl) * sh * 255; data[o + 3] = 255;
+  }
+  lctx.putImageData(learnImg, 0, 0);
+  drawCameraMarker(lctx);
+}
+
+function cameraDir() {
+  if (state.viewIndex !== null && trainer.views[state.viewIndex]) return trainer.views[state.viewIndex].d;
+  const az = document.getElementById('camAz').value * Math.PI / 180, el = 25 * Math.PI / 180;
+  return [Math.cos(az) * Math.cos(el), Math.sin(az) * Math.cos(el), Math.sin(el)];
+}
+function drawCameraMarker(ctx) {
+  const n = applyMT(cameraDir());
+  if (n[2] <= 0) return;
+  const x = (n[0] + 1) / 2 * CANVAS_SIZE, y = (1 - n[1]) / 2 * CANVAS_SIZE;
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+  ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.stroke();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+}
+
+/* 圖表 canvas 依裝置像素比設定解析度 */
+function fitCanvas(cv) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [ctx, w, h];
+}
+
+const lossChart = document.getElementById('lossChart');
+function drawLoss() {
+  const [ctx, W, H] = fitCanvas(lossChart);
+  ctx.clearRect(0, 0, W, H);
+  const pad = { l: 46, r: 10, t: 10, b: 22 };
+  const w = W - pad.l - pad.r, h = H - pad.t - pad.b;
+  const L = trainer.losses;
+  const xMax = Math.max(100, L.length);
+  const lo = Math.log10(Math.max(1e-6, L.length ? Math.min(...L) : 1e-3)), hi = Math.log10(Math.max(L.length ? Math.max(...L) : 1, 1e-5));
+  const yMin = Math.floor(lo) - 0.2, yMax = Math.ceil(hi) + 0.2;
+  const X = i => pad.l + i / xMax * w, Y = v => pad.t + (yMax - Math.log10(Math.max(v, 1e-9))) / (yMax - yMin) * h;
+
+  ctx.strokeStyle = '#e5e5e5'; ctx.fillStyle = '#888'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let e = Math.ceil(yMin); e <= Math.floor(yMax); e++) {
+    const y = pad.t + (yMax - e) / (yMax - yMin) * h;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    ctx.fillText('1e' + e, pad.l - 4, y);
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const xt = xMax <= 500 ? 100 : xMax <= 2000 ? 500 : 1000;
+  for (let s = 0; s <= xMax; s += xt) ctx.fillText(s, X(s), H - pad.b + 4);
+  if (!L.length) return;
+  ctx.strokeStyle = '#E63946'; ctx.lineWidth = 1.8; ctx.beginPath();
+  const stride = Math.max(1, Math.floor(L.length / w));
+  for (let i = 0; i < L.length; i += stride) { const x = X(i), y = Y(L[i]); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+  ctx.lineTo(X(L.length - 1), Y(L[L.length - 1])); ctx.stroke(); ctx.lineWidth = 1;
+}
+
+const coeffChart = document.getElementById('coeffChart');
+const CH_COLORS = ['#d94a4a', '#3aa35c', '#3f7ad6'];
+function coeffLayout(W, H) {
+  const pad = { l: 26, r: 8, t: 6, b: 20 };
+  const w = W - pad.l - pad.r, h = H - pad.t - pad.b;
+  return { pad, w, h, rowH: h / 3, colW: w / NB };
+}
+
+let coeffHover = null;
+coeffChart.addEventListener('pointermove', e => {
+  const rect = coeffChart.getBoundingClientRect();
+  const { pad, rowH, colW } = coeffLayout(rect.width, rect.height);
+  const k = Math.floor((e.clientX - rect.left - pad.l) / colW);
+  const c = Math.floor((e.clientY - rect.top - pad.t) / rowH);
+  coeffHover = k >= 0 && k < NB && c >= 0 && c < 3 ? { c, k } : null;
+});
+coeffChart.addEventListener('pointerleave', () => { coeffHover = null; });
+
+function drawCoeffTooltip(ctx, W, layout, nActive) {
+  const { pad, rowH, colW } = layout;
+  const { c, k } = coeffHover;
+  const x0 = pad.l + k * colW, y0 = pad.t + c * rowH;
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.07)';
+  ctx.fillRect(x0, y0, colW, rowH);
+  const l = Math.floor(Math.sqrt(k)), m = k - l * l - l;
+  const value = k < nActive ? trainer.coeffs[c * NB + k].toFixed(4) : '未使用';
+  const label = `${'RGB'[c]} 通道　ℓ = ${l}, m = ${m}　${value}`;
+  ctx.font = '12px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(label).width + 14, th = 22;
+  const tx = Math.min(Math.max(x0 + colW / 2 - tw / 2, 2), W - tw - 2);
+  const ty = y0 - th - 2 >= 0 ? y0 - th - 2 : y0 + rowH + 2;
+  ctx.fillStyle = 'rgba(30, 30, 34, 0.92)';
+  ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 5); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText(label, tx + 7, ty + th / 2 + 0.5);
+}
+
+function drawCoeffs() {
+  const [ctx, W, H] = fitCanvas(coeffChart);
+  ctx.clearRect(0, 0, W, H);
+  const layout = coeffLayout(W, H);
+  const { pad, h, rowH, colW } = layout;
+  const nActive = degreeCount(state.maxDegree);
+  let maxAbs = 0.5;
+  for (let i = 0; i < 48; i++) maxAbs = Math.max(maxAbs, Math.abs(trainer.coeffs[i]));
+  ctx.font = '11px sans-serif'; ctx.textBaseline = 'middle';
+  for (let c = 0; c < 3; c++) {
+    const mid = pad.t + rowH * c + rowH / 2;
+    ctx.strokeStyle = '#ddd'; ctx.beginPath(); ctx.moveTo(pad.l, mid); ctx.lineTo(W - pad.r, mid); ctx.stroke();
+    ctx.fillStyle = CH_COLORS[c]; ctx.textAlign = 'right'; ctx.fillText('RGB'[c], pad.l - 6, mid);
+    for (let k = 0; k < NB; k++) {
+      const v = trainer.coeffs[c * NB + k];
+      const bh = (v / maxAbs) * (rowH / 2 - 3);
+      const x = pad.l + k * colW + colW * 0.2;
+      ctx.fillStyle = k < nActive ? CH_COLORS[c] : '#cfcfcf';
+      if (k < nActive) ctx.fillRect(x, Math.min(mid, mid - bh), colW * 0.6, Math.max(1, Math.abs(bh)));
+      else ctx.fillRect(x, mid - 1, colW * 0.6, 2);
+    }
+  }
+  /* 階數分隔與標籤 */
+  ctx.strokeStyle = '#bbb'; ctx.fillStyle = '#777'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  const bounds = [0, 1, 4, 9, 16];
+  for (let L = 0; L < 4; L++) {
+    const x0 = pad.l + bounds[L] * colW, x1 = pad.l + bounds[L + 1] * colW;
+    if (L > 0) { ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, pad.t + h); ctx.stroke(); }
+    ctx.fillText('ℓ = ' + L, (x0 + x1) / 2, pad.t + h + 4);
+  }
+  if (coeffHover) drawCoeffTooltip(ctx, W, layout, nActive);
+}
+
+/* ============================================================
+ * 5. 主迴圈、狀態顯示與互動
+ * ============================================================ */
+const $ = id => document.getElementById(id);
+const fmt = v => v < 1e-3 ? v.toExponential(2) : v.toFixed(5);
+const rgbCss = c => `rgb(${clamp01(c[0]) * 255 | 0}, ${clamp01(c[1]) * 255 | 0}, ${clamp01(c[2]) * 255 | 0})`;
+const rgbTxt = c => `(${c.map(v => clamp01(v).toFixed(3)).join(', ')})`;
+
+function updateStatus() {
+  $('stIter').textContent = trainer.step;
+  $('stDeg').textContent = `第 ${state.maxDegree} 階以內（${degreeCount(state.maxDegree) * 3} 個係數）`;
+  $('coeffCount').textContent = degreeCount(state.maxDegree) * 3;
+  $('stLoss').textContent = trainer.losses.length ? fmt(trainer.losses[trainer.losses.length - 1]) : '–';
+  const d = cameraDir(), b = shBasis(d[0], d[1], d[2], new Float32Array(NB));
+  const nActive = degreeCount(state.maxDegree);
+  const t = TRUTHS[state.truth](d), l = [0, 1, 2].map(c => trainer.predict(b, c, nActive));
+  $('swTruth').style.background = rgbCss(t); $('swTruthV').textContent = rgbTxt(t);
+  $('swLearn').style.background = rgbCss(l); $('swLearnV').textContent = rgbTxt(l);
+  if (state.viewIndex !== null) {
+    $('viewLabel').textContent = `第 ${state.viewIndex + 1} / ${trainer.views.length} 張照片`;
+    $('swNote').textContent = `方向 (${d.map(v => v.toFixed(2)).join(', ')})，這張照片的誤差 ${fmt(l.reduce((acc, v, c) => acc + (v - t[c]) ** 2, 0) / 3)}`;
+  } else {
+    $('viewLabel').textContent = '尚未選取';
+    $('swNote').textContent = '圖上白色圓圈 = 這個相機方向';
+  }
+  const banner = $('banner');
+  if (state.diverged) {
+    banner.textContent = `發散了：學習率太大，每一步都越走越遠，損失變成無限大。請調低學習率後按重置`;
+    banner.classList.add('show');
+  } else if (state.converged) {
+    const lossNow = trainer.losses[trainer.losses.length - 1];
+    let why = lossNow < 1e-4 ? '照片覆蓋到的方向已經幾乎一致' : `剩下的殘差來自真實函數不是球諧函數，第 ${state.maxDegree} 階以內表達不了`;
+    banner.textContent = `已收斂：${trainer.step} 步後損失停在 ${fmt(lossNow)}。${why}`;
+    banner.classList.add('show');
+  } else banner.classList.remove('show');
+}
+
+function frame() {
+  if (state.running) {
+    for (let i = 0; i < state.stepsPerFrame && !state.converged; i++) trainer.doStep();
+    if (state.converged) setRunning(false);
+  }
+  if (truthDirty) drawTruthSphere();
+  drawLearnSphere();
+  drawLoss();
+  drawCoeffs();
+  updateStatus();
+  requestAnimationFrame(frame);
+}
+
+function setRunning(on) {
+  state.running = on;
+  $('btnRun').textContent = on ? '暫停' : state.converged ? '重新開始' : (trainer.step ? '繼續' : '開始');
+}
+
+function resetAll() {
+  setRunning(false);
+  trainer.reset();
+  state.viewIndex = null;
+  truthDirty = true;
+}
+
+/* 學習率滑桿：對數刻度 */
+const LR_RANGE = [0.2, 12];
+const LR_DEFAULT = 3;
+/* 預設學習率：一般取 3，但照片少、階數高時曲率變大，預設值跟著降到安全範圍內 */
+function defaultLr() {
+  return Math.min(LR_DEFAULT, Math.round(0.6 * trainer.lrMax * 100) / 100);
+}
+function showLr() { $('lrOut').textContent = state.lr < 0.01 ? state.lr.toFixed(4) : state.lr.toFixed(state.lr < 1 ? 3 : 2); }
+/* 套用預設值時直接採用精確值（例如 3 就是 3），滑桿只移到最接近的位置；使用者自己拉滑桿時才用滑桿換算的值 */
+function applyDefaultLr() { state.lr = defaultLr(); $('lrRange').value = sliderFromLr(state.lr); showLr(); }
+function lrFromSlider(v) { const [a, b] = LR_RANGE; return a * Math.pow(b / a, v / 100); }
+function sliderFromLr(lr) { const [a, b] = LR_RANGE; return Math.round(100 * Math.log(lr / a) / Math.log(b / a)); }
+function syncLr() { state.lr = lrFromSlider(+$('lrRange').value); showLr(); }
+
+$('truthSel').addEventListener('change', e => { state.truth = e.target.value; resetAll(); });
+$('viewsSel').addEventListener('change', e => { state.numViews = +e.target.value; resetAll(); applyDefaultLr(); });
+$('degSel').addEventListener('change', e => { state.maxDegree = +e.target.value; resetAll(); applyDefaultLr(); });
+$('lrRange').addEventListener('input', syncLr);
+$('camAz').addEventListener('input', () => { state.viewIndex = null; truthDirty = true; });
+function stepView(delta) {
+  const n = trainer.views.length;
+  state.viewIndex = state.viewIndex === null ? (delta > 0 ? 0 : n - 1) : (state.viewIndex + delta + n) % n;
+  truthDirty = true;
+}
+$('btnPrevView').addEventListener('click', () => stepView(-1));
+$('btnNextView').addEventListener('click', () => stepView(1));
+$('btnRun').addEventListener('click', () => { if (state.converged) resetAll(); setRunning(!state.running); });
+$('btnStep').addEventListener('click', () => { setRunning(false); if (!state.converged) trainer.doStep(); });
+$('btnReset').addEventListener('click', resetAll);
+window.addEventListener('resize', () => { truthDirty = true; });
+
+/* 拖曳旋轉：水平拖 = 繞螢幕垂直軸，垂直拖 = 繞螢幕水平軸，兩顆球同步 */
+/* 點一下真實球上的小點 = 選取那張照片；按住拖曳 = 旋轉（兩顆球同步） */
+function attachDrag(cv, onClick) {
+  let last = null, start = null, moved = 0;
+  const pos = e => [e.clientX, e.clientY];
+  cv.addEventListener('pointerdown', e => { last = start = pos(e); moved = 0; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', e => {
+    if (!last) return;
+    const p = pos(e), k = 0.011;
+    const dx = (p[0] - last[0]) * k, dy = (p[1] - last[1]) * k;
+    moved += Math.hypot(p[0] - last[0], p[1] - last[1]);
+    last = p;
+    const Rx = rotX(-dy);
+    const Ry = rotY(-dx);
+    M = matMul(M, Rx);
+    M = matMul(M, Ry);
+    rebuildPixelCache();
+  });
+  cv.addEventListener('pointerup', e => {
+    if (last && moved < 4 && onClick) onClick(e);   // 幾乎沒移動就當作點擊
+    last = start = null;
+  });
+  cv.addEventListener('pointercancel', () => { last = start = null; });
+}
+
+/* 把點擊位置換算成 canvas 座標，找出最近的照片小點（只找朝向觀者那一面的） */
+function pickView(e) {
+  const rect = truthCanvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width * CANVAS_SIZE, y = (e.clientY - rect.top) / rect.height * CANVAS_SIZE;
+  let best = -1, bestD = 14 * CANVAS_SIZE / rect.width;   // 容許約 14 CSS 像素的誤差
+  trainer.views.forEach((vw, i) => {
+    const n = applyMT(vw.d);
+    if (n[2] <= 0.02) return;
+    const px = (n[0] + 1) / 2 * CANVAS_SIZE, py = (1 - n[1]) / 2 * CANVAS_SIZE;
+    const d = Math.hypot(px - x, py - y);
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  if (best >= 0) { state.viewIndex = best; truthDirty = true; }
+}
+attachDrag(truthCanvas, pickView); attachDrag(learnCanvas);
+
+/* 嵌在 iframe 裡時，把內容高度回報給外層頁面，讓 iframe 自動長高 */
+if (window.parent !== window) {
+  const report = () => window.parent.postMessage({ type: 'sh-demo-height', height: document.documentElement.scrollHeight }, '*');
+  new ResizeObserver(report).observe(document.body);
+  window.addEventListener('load', report);
+}
+
+/* 初始化 */
+rebuildPixelCache();
+trainer.reset();
+applyDefaultLr();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
