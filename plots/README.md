@@ -1,29 +1,22 @@
-# Python Plot Project
+# Plots
 
-A Python 3 plotting project to show visualizations for my blog articles.
+Python 3 scripts that draw the figures used in the blog articles.
 
-## 📦 Installation & Setup
+Scripts are grouped by `year/month/topic`. Newer scripts write the image straight into the asset folder of the article that uses it, under `source/_posts/`, so each figure is stored only once.
 
-### 1. Clone the repository
+## Setup
 
-```bash
-git clone <repository-url>
-cd python-plot
-```
-
-### 2. Create virtual environment
+Run these from the `plots/` folder:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate  # macOS/Linux
-```
-
-### 3. Install dependencies
-
-```bash
 pip3 install -r requirements.txt
 ```
 
----
+## Usage
 
-**Note**: Make sure to activate the virtual environment and install all dependencies before running any scripts.
+```bash
+source venv/bin/activate
+python 2026/08/spherical-harmonics/sh_basis_pyramid.py
+```

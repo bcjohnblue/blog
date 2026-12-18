@@ -4,7 +4,9 @@ name: Pages
 on:
   push:
     branches:
-      - main 
+      - main
+    paths-ignore:
+      - 'plots/**'
 
 jobs:
   build:
