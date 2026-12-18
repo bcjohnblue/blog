@@ -6,13 +6,16 @@ cos(nθ) 與 sin(nθ) 在 [-π, π] 上積分為 0 的視覺化
 搭配文章：球諧函數 (1) - 定義與直觀理解（補充資料 1）
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "fourier_sincos_cancellation.png"
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/spherical-harmonics-definition"
+OUT = POST_DIR / "fourier_sincos_cancellation.png"
 POS_COLOR = "#E63946"  # 正面積
 NEG_COLOR = "#457B9D"  # 負面積
 

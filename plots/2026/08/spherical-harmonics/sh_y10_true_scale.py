@@ -9,13 +9,16 @@ Y_{1,0} 繞 z 軸對稱，取剖面即可完整呈現：
 搭配文章：球諧函數 (1) - 定義與直觀理解（第三步）
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "sh_y10_true_scale.png"
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/spherical-harmonics-definition"
+OUT = POST_DIR / "sh_y10_true_scale.png"
 POS_COLOR = "#E63946"
 NEG_COLOR = "#457B9D"
 C = 0.488603  # Y_{1,0} 的係數

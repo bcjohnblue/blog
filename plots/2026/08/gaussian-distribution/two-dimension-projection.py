@@ -6,9 +6,14 @@
 2) 圖二：投影後的一維高斯 N(1, 4) 密度曲線與投影點
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse
+
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/gaussian-marginalization-conditioning"
+OUT = POST_DIR / "gaussian_2d_projection.png"
 
 # 設置參數（對應文章例子）
 MU = np.array([1.0, 2.0])
@@ -103,7 +108,7 @@ def main():
     # 保存圖表
     plt.tight_layout(pad=1.4)
     plt.savefig(
-        "gaussian_2d_projection.png",
+        OUT,
         dpi=300,
         bbox_inches="tight",
     )
@@ -111,7 +116,7 @@ def main():
     # 顯示圖表
     plt.show()
 
-    print("圖表已生成並保存為 'gaussian_2d_projection.png'")
+    print(f"圖表已生成並保存為 {OUT}")
 
 
 if __name__ == "__main__":
