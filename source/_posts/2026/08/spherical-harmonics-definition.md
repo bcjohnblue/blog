@@ -1,7 +1,7 @@
 ---
 title: 球諧函數 (1) - 定義與理解
 date: 2026-09-17 23:00:00
-updated: 2026-09-17 23:00:00
+updated: 2026-12-18 23:00:00
 categories: Math
 mathjax: true
 ---
@@ -9,7 +9,7 @@ mathjax: true
 ###### 此為 **球諧函數** 系列文章 - 第 1 篇：
 
 1. <a href="/2026/09/17/球諧函數-1-定義與理解/" target="_blank">球諧函數 (1) - 定義與理解</a>
-2. <a href="/2026/08/09/球諧函數-2-在-3d-gaussian-splatting-中的應用/" target="_blank">球諧函數 (2) - 在 3D Gaussian Splatting 中的應用</a>
+2. <a href="/2026/12/18/球諧函數-2-在-3d-gaussian-splatting-中的應用/" target="_blank">球諧函數 (2) - 在 3D Gaussian Splatting 中的應用</a>
 
 ## 前言
 
@@ -68,6 +68,9 @@ P.S. 式子開頭的常數項 $a_{0}/2$ 就是函數在一個週期內的**平�
 .sh-table th, .sh-table td { padding: 8px 14px; line-height: 1.7; }
 /* 讓 markdown 的 :---: 置中設定不被主題的 th { text-align: left } 蓋掉 */
 th[align="center"], td[align="center"] { text-align: center; }
+/* 速查表：用一般表格排版（主題預設 display: block + overflow 會因 MathJax 的高度誤差長出捲軸），並允許換行 */
+.sh-table-compact table { display: table; overflow: visible; width: auto; max-width: 100%; }
+.sh-table-compact th, .sh-table-compact td { white-space: normal; padding: 6px 10px; }
 </style>
 
 <div class="sh-table">
@@ -707,7 +710,7 @@ $L = 0$ 只是一顆球，看不出任何方向性，但 $L = 2$ 時已經是一
 3. **正交歸一性讓係數可以獨立求出**：基底彼此「互相垂直」，每個係數就是函數與該基底的球面內積
 4. **只取前幾階就能近似**：係數隨階數快速變小，像範例 2 的橢球只用第 $2$ 階以內的三個非零係數，誤差就壓在 $3$% 以內，用少少的數字就能近似描述一整個球面函數
 
-其中第 4 點的壓縮效率正是它實用價值的核心。[下一篇文章](/2026/08/09/球諧函數-2-在-3d-gaussian-splatting-中的應用/) 我們就來看 **3D Gaussian Splatting** 如何運用這個工具，讓每顆高斯帶著 $48$ 個球諧係數，用極低的成本表現出「顏色隨視角改變」的真實感
+其中第 4 點的壓縮效率正是它實用價值的核心。[下一篇文章](/2026/12/18/球諧函數-2-在-3d-gaussian-splatting-中的應用/) 我們就來看 **3D Gaussian Splatting** 如何運用這個工具，讓每顆高斯帶著 $48$ 個球諧係數，用極低的成本表現出「顏色隨視角改變」的真實感
 
 ## 補充資料
 
@@ -1184,6 +1187,33 @@ $$
 $$
 
 {% endraw %}
+
+#### 4. 前四階基底速查表
+
+以下提供第 $0$ 到 $3$ 階共 $16$ 個實數球諧基底的明確式與常數整理在一起，方便隨時查看：
+
+<div class="sh-table sh-table-compact">
+
+| 基底 | 精確式 | 近似值 |
+| :--- | :--- | :--- |
+| $Y_{00}$ | $\dfrac{1}{2}\sqrt{\dfrac{1}{\pi}}$ | $0.2821$ |
+| $Y_{1,-1}$ | $\sqrt{\dfrac{3}{4\pi}}\ y$ | $0.4886\ y$ |
+| $Y_{1,0}$ | $\sqrt{\dfrac{3}{4\pi}}\ z$ | $0.4886\ z$ |
+| $Y_{1,1}$ | $\sqrt{\dfrac{3}{4\pi}}\ x$ | $0.4886\ x$ |
+| $Y_{2,-2}$ | $\dfrac{1}{2}\sqrt{\dfrac{15}{\pi}}\ xy$ | $1.0925\ xy$ |
+| $Y_{2,-1}$ | $\dfrac{1}{2}\sqrt{\dfrac{15}{\pi}}\ yz$ | $1.0925\ yz$ |
+| $Y_{2,0}$ | $\dfrac{1}{4}\sqrt{\dfrac{5}{\pi}}\ (3z^2 - 1)$ | $0.3154\ (3z^2 - 1)$ |
+| $Y_{2,1}$ | $\dfrac{1}{2}\sqrt{\dfrac{15}{\pi}}\ xz$ | $1.0925\ xz$ |
+| $Y_{2,2}$ | $\dfrac{1}{4}\sqrt{\dfrac{15}{\pi}}\ (x^2 - y^2)$ | $0.5463\ (x^2 - y^2)$ |
+| $Y_{3,-3}$ | $\dfrac{1}{4}\sqrt{\dfrac{35}{2\pi}}\ y(3x^2 - y^2)$ | $0.5900\ y(3x^2 - y^2)$ |
+| $Y_{3,-2}$ | $\dfrac{1}{2}\sqrt{\dfrac{105}{\pi}}\ xyz$ | $2.8906\ xyz$ |
+| $Y_{3,-1}$ | $\dfrac{1}{4}\sqrt{\dfrac{21}{2\pi}}\ y(5z^2 - 1)$ | $0.4570\ y(5z^2 - 1)$ |
+| $Y_{3,0}$ | $\dfrac{1}{4}\sqrt{\dfrac{7}{\pi}}\ z(5z^2 - 3)$ | $0.3732\ z(5z^2 - 3)$ |
+| $Y_{3,1}$ | $\dfrac{1}{4}\sqrt{\dfrac{21}{2\pi}}\ x(5z^2 - 1)$ | $0.4570\ x(5z^2 - 1)$ |
+| $Y_{3,2}$ | $\dfrac{1}{4}\sqrt{\dfrac{105}{\pi}}\ z(x^2 - y^2)$ | $1.4453\ z(x^2 - y^2)$ |
+| $Y_{3,3}$ | $\dfrac{1}{4}\sqrt{\dfrac{35}{2\pi}}\ x(x^2 - 3y^2)$ | $0.5900\ x(x^2 - 3y^2)$ |
+
+</div>
 
 ## 參考資料
 
