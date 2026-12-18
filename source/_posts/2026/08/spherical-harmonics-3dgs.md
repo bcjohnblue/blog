@@ -876,7 +876,7 @@ $$
 
 <img src="./golden_angle_disks.png" style="max-width: 100%;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/golden_angle_disks.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/golden_angle_disks.py)
 
 寫成公式就是第 $i$ 個點轉 $i$ 個黃金角：
 

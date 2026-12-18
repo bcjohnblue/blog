@@ -49,7 +49,7 @@ $$w_{t+1} = w_t - \eta \nabla L(w_t)$$
   </div>
 </div>
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/gradient-descent-bgd.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/gradient-descent-bgd.py)
 
 ### 2. 梯度消失與梯度爆炸
 

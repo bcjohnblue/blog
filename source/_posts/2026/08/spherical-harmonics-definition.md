@@ -41,7 +41,7 @@ P.S. 式子開頭的常數項 $a_{0}/2$ 就是函數在一個週期內的**平�
 
 <img src="./fourier_square_wave.png" style="max-width: 700px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/fourier_square_wave.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/fourier_square_wave.py)
 
 現在把問題升級：如果函數不是定義在圓上，而是定義在**球面**上呢？
 
@@ -92,7 +92,7 @@ th[align="center"], td[align="center"] { text-align: center; }
 
 <img src="./sh_basis_pyramid.png" style="max-width: 100%;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_basis_pyramid.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_basis_pyramid.py)
 
 上圖中的顏色代表正負，**紅色是正值、藍色是負值**，以第二排中間的基底（$Y_{1,0}$）為例：朝正上方時函數值最大（紅瓣）、朝正下方時函數值最小（藍瓣）、朝赤道方向時函數值是 $0$。上圖中只先畫出了球諧函數的前三階基底：
 
@@ -165,7 +165,7 @@ $$
 
 <img src="./sh_y10_basis.png" style="max-width: 360px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_y10_basis.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_y10_basis.py)
 
 不知道大家會不會跟我有一樣的疑問？下面我們來探討看看，一樣以 $Y_{1,0} \approx 0.4886 z$ 為例，把上一節試算過的三個方向，再加上一個偏 $45°$ 的方向，依上面的三個步驟整理成表：
 
@@ -187,7 +187,7 @@ $$
 
 <img src="./sh_y10_true_scale.png" style="max-width: 640px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_y10_true_scale.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_y10_true_scale.py)
 
 現在回到一開始的疑問：$x$ 沒有參與計算，為什麼紅瓣會往 $x$ 方向展開？原因是這樣的：
 
@@ -641,7 +641,7 @@ $$
 
 <img src="./sh_ellipsoid_target.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_ellipsoid_target.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_ellipsoid_target.py)
 
 #### 哪些係數不用算就知道是 $0$
 
@@ -665,7 +665,7 @@ $f$ 帶著根號，跟基底相乘後的積分沒有簡單的封閉解，這裡�
 | $c_{4,2}$ |          $Y_{4,2}$          | $-0.0245$ |
 | $c_{4,4}$ |          $Y_{4,4}$          | $0.0092$  |
 
-[係數計算程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_ellipsoid_truncation.py)
+[係數計算程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_ellipsoid_truncation.py)
 
 可以看到係數隨階數快速變小，第 $4$ 階的係數只有第 $2$ 階的十分之一左右，實際上通常只會挑前幾階來近似，下面我們就先只取到第 $2$ 階，看看近似的效果如何
 
@@ -697,7 +697,7 @@ $$
 
 <img src="./sh_ellipsoid_truncation.png" style="max-width: 100%;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_ellipsoid_truncation.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_ellipsoid_truncation.py)
 
 $L = 0$ 只是一顆球，看不出任何方向性，但 $L = 2$ 時已經是一顆肉眼幾乎分不出差別的橢球，再加上第 $4$ 階，最大誤差更可以降到 $0.006$，這就是球諧函數厲害的地方，僅僅只用三個數字($L = 2$)就可以描述出這一顆橢球的形狀
 
@@ -747,7 +747,7 @@ $$
 
 <img src="./fourier_sincos_cancellation.png" style="max-width: 700px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/fourier_sincos_cancellation.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/fourier_sincos_cancellation.py)
 
 於是右邊無窮多項的 $\cos n\theta$ 與 $\sin n\theta$ 全部歸零，唯一活下來的只有常數項：
 
@@ -1087,7 +1087,7 @@ $$
 
 <img src="./sh_area_element.png" style="max-width: 100%;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/spherical-harmonics/sh_area_element.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/spherical-harmonics/sh_area_element.py)
 
 **先把 $\phi$ 積掉，再做變數代換**
 

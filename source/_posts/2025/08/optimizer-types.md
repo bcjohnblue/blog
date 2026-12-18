@@ -101,10 +101,10 @@ $$\eta_{AdaGrad} = \frac{\eta}{\sqrt{G_i^t + \epsilon}}$$
 
 <div style="display: flex; justify-content: space-between; margin: 20px 0;">
   <div style="flex: 1; margin-right: 10px;">
-    <a href="https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/gradient-descent-bgd.py" target="_blank">左圖程式碼</a>
+    <a href="https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/gradient-descent-bgd.py" target="_blank">左圖程式碼</a>
   </div>
   <div style="flex: 1; margin-right: 10px;">
-    <a href="https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/adagrad-bgd.py" target="_blank">右圖程式碼</a>
+    <a href="https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/adagrad-bgd.py" target="_blank">右圖程式碼</a>
   </div>
 </div>
 
@@ -184,10 +184,10 @@ $$\eta_{RMSProp} = \frac{\eta}{\sqrt{\sigma_i^t + \epsilon}}$$
 
 <div style="display: flex; justify-content: space-between; margin: 20px 0;">
   <div style="flex: 1; margin-right: 10px;">
-    <a href="https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/adagrad-bgd.py" target="_blank">左圖程式碼</a>
+    <a href="https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/adagrad-bgd.py" target="_blank">左圖程式碼</a>
   </div>
   <div style="flex: 1; margin-right: 10px;">
-    <a href="https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/rmsprop-bgd.py" target="_blank">右圖程式碼</a>
+    <a href="https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/rmsprop-bgd.py" target="_blank">右圖程式碼</a>
   </div>
 </div>
 
@@ -279,10 +279,10 @@ $$\hat{v}_i^t = \frac{v_i^t}{1 - \beta_2^t}$$
 
 <div style="display: flex; justify-content: space-between; margin: 20px 0;">
   <div style="flex: 1; margin-right: 10px;">
-    <a href="https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/rmsprop-bgd.py" target="_blank">左圖程式碼</a>
+    <a href="https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/rmsprop-bgd.py" target="_blank">左圖程式碼</a>
   </div>
   <div style="flex: 1; margin-right: 10px;">
-    <a href="https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/adam-bgd.py" target="_blank">右圖程式碼</a>
+    <a href="https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/adam-bgd.py" target="_blank">右圖程式碼</a>
   </div>
 </div>
 

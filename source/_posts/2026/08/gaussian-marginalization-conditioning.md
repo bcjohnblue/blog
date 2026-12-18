@@ -285,7 +285,7 @@ $$
 
 <img src="./gaussian_2d_projection.png" style="max-width: 600px;">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2026/08/gaussian-distribution/two-dimension-projection.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2026/08/gaussian-distribution/two-dimension-projection.py)
 
 從上方兩張圖片可以一眼看出二維高斯降維投影到一維上依舊是高斯。上圖是原本的二維高斯點雲（實線與虛線分別為 $1\sigma$、$2\sigma$ 等密度橢圓），灰色虛線示意每個點被投影到 $x$ 軸上；下圖則是投影後的一維高斯 $\mathcal{N}(1, 4)$，紅色點即為投影後的樣本，兩張圖的 $x$ 軸刻度互相對齊，可以直接對照每個點投影前後的位置
 
