@@ -7,6 +7,8 @@ f(d) = 從球心沿方向 d 走到橢球表面的距離，半軸 a, b, c 分別�
 搭配文章：球諧函數 (1) - 定義與直觀理解
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm
@@ -16,7 +18,8 @@ from sh_common import sphere_grid
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "sh_ellipsoid_target.png"
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/spherical-harmonics-definition"
+OUT = POST_DIR / "sh_ellipsoid_target.png"
 A, B, C = 1.2, 1.0, 0.8  # 橢球三個半軸（沿 x, y, z）
 
 

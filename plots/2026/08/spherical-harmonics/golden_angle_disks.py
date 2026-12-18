@@ -6,13 +6,16 @@
 搭配文章：球諧函數 (2) - 在 3D Gaussian Splatting 中的應用（補充資料 1. 費氏螺旋）
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "golden_angle_disks.png"
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/spherical-harmonics-3dgs"
+OUT = POST_DIR / "golden_angle_disks.png"
 N = 60
 GOLDEN = 180 * (3 - np.sqrt(5))  # ≈ 137.5°
 

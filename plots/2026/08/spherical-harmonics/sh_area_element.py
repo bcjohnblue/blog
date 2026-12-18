@@ -10,13 +10,16 @@
 搭配文章：球諧函數 (1) - 定義與直觀理解（正交歸一性）
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "sh_area_element.png"
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/spherical-harmonics-definition"
+OUT = POST_DIR / "sh_area_element.png"
 
 PATCH_COLOR = "#E63946"
 LAT_COLOR = "#457B9D"       # 緯圈與半徑 sinθ

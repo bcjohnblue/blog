@@ -7,6 +7,8 @@
 搭配文章：球諧函數 (1) - 定義與直觀理解
 """
 
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -15,7 +17,8 @@ from sh_common import real_sh, sphere_grid
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = "sh_basis_pyramid.png"
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/spherical-harmonics-definition"
+OUT = POST_DIR / "sh_basis_pyramid.png"
 L_MAX = 3
 POS_COLOR = "#E63946"  # 正值
 NEG_COLOR = "#457B9D"  # 負值

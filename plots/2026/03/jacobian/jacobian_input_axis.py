@@ -9,9 +9,11 @@ a：標示在 x=1.5
 輸出：`jacobian_input_axis.png`（同目錄）
 """
 
-import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
+
+POST_DIR = Path(__file__).resolve().parents[4] / "source/_posts/2026/08/jacobian-matrix-definition"
 
 
 def format_tick_value(v: float) -> str:
@@ -93,7 +95,7 @@ def main():
     # 盡量貼齊內容邊界
     plt.tight_layout(pad=0.2)
 
-    out_path = os.path.join(os.path.dirname(__file__), "jacobian_input_axis.png")
+    out_path = POST_DIR / "jacobian_input_axis.png"
     plt.savefig(
         out_path,
         dpi=300,
@@ -101,7 +103,7 @@ def main():
         facecolor=fig.get_facecolor(),
     )
 
-    print(f"已生成：{os.path.abspath(out_path)}")
+    print(f"已生成：{out_path}")
 
     # 直接顯示視窗：在有 GUI backend（如 TkAgg/MacOSX）時會開窗；無 GUI 時通常不會真正顯示。
     plt.show()
