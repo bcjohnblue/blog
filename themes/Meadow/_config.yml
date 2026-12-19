@@ -96,8 +96,8 @@ footer:
 
 # 不蒜子计数
 busuanzi:
-  site: true
-  page: true
+  site: false
+  page: false
   busuanzi_js: https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js
 ##########
 
