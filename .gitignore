@@ -7,3 +7,11 @@ public/
 .deploy*/
 _multiconfig.yml
 .playwright-mcp/
+
+# Python (plots/)
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.local
