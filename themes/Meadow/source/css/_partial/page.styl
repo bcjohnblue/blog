@@ -157,6 +157,42 @@
     }
 }
 
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 8px 0 24px;
+    @media screen and (max-width: 1023px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    @media screen and (max-width: 599px) {
+        grid-template-columns: 1fr;
+    }
+}
+.category-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 1px solid list-divider-color;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color .2s, background-color .2s;
+    &:hover {
+        border-color: primary-accent-color;
+        background-color: rgba(primary-accent-color, .05);
+    }
+    & .category-card-name {
+        font-size: 20px;
+        line-height: 28px;
+        color: title-color;
+    }
+    & .category-card-count {
+        font-size: 13px;
+        color: rgba(0, 0, 0, .54);
+    }
+}
+
 /*Header Subtitle 页首副标题*/
 .header-subtitle{
   margin: 0;

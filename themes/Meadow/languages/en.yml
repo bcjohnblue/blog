@@ -31,6 +31,10 @@ footer:
   total_visitors: Total Visitors
   
 counter:
+  category_posts:
+    zero: "0 posts"
+    one: "1 post"
+    other: "%d posts"
   tags:
     zero: No tags
     one: 1 tag in total

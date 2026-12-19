@@ -256,7 +256,7 @@ Safari 瀏覽器就真的是莫名其妙了，以下我們來看看：
 
 #### 4. 非常好的寫法
 
-只是想強調這個寫法跟上面 [3. 非常糟的寫法](/2025/04/17/cors-debug-系列文-2-crossorigin-anonymous-的順序導致-cors-error/#3-非常糟的寫法) 很類似，差別只在把 `crossOrigin='anonymous'` 的順序提前到 `src` 之前，但結果會跟 [1. 正常寫法](/2025/04/17/cors-debug-系列文-2-crossorigin-anonymous-的順序導致-cors-error/#1-正常寫法) 一樣，每張圖片只會送出一個 **跨域請求**，並且請求完後的圖片也**會**被快取
+只是想強調這個寫法跟上面 [3. 非常糟的寫法](#3-非常糟的寫法) 很類似，差別只在把 `crossOrigin='anonymous'` 的順序提前到 `src` 之前，但結果會跟 [1. 正常寫法](#1-正常寫法) 一樣，每張圖片只會送出一個 **跨域請求**，並且請求完後的圖片也**會**被快取
 
 <a href="https://bcjohnblue.github.io/browser-cors-error/safari-very-good-1" target="_blank">範例 - safari-very-good-1</a>
 
