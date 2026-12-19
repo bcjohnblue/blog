@@ -1,5 +1,5 @@
 <% page.posts.each(function (post) { %>
-    <article class="mdui-card mdui-m-b-5 mdui-hoverable">    
+    <article class="post-list-item mdui-card mdui-m-b-5 mdui-hoverable">    
       <%#文章标题图片%>
       <% if (post.photos.length != 0) { %>
         <div class="mdui-card-media">
@@ -35,7 +35,7 @@
           <% } %>
         </div>
         <%# 阅读更多%>
-        <div style="text-align:center;">
+        <div class="post-readmore-wrap">
           <a class="post-readmore mdui-btn mdui-ripple mdui-btn-raised" href="<%-url_for(post.path)%>"><%= __('more') %></a>
         </div>
       </div>

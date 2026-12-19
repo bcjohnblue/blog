@@ -1,5 +1,123 @@
 /*Theme Color 主题色*/
 .mdui-theme-primary-pale-sky{
+    & .mdui-appbar{
+        box-shadow: none;
+    }
+    & .mdui-card,
+    & .mdui-card.mdui-hoverable:hover{
+        box-shadow: none;
+    }
+    &{
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        height: auto;
+        min-height: 100vh;
+    }
+    & #footer{
+        margin-top: 0 !important;
+    }
+    & #main-contain{
+        flex: 1 0 auto;
+        min-height: 0;
+        width: 100%;
+        margin-top: 0 !important;
+        padding: 0;
+    }
+    & .mdui-card-menu{
+        right: 26px;
+    }
+    & .post-header{
+        padding-top: 32px;
+        text-align: left;
+        & .post-header-title{
+            font-size: 28.8px;
+            line-height: 42px;
+            opacity: 1;
+            &, &:link, &:visited{
+                color: title-color;
+            }
+            &:hover{
+                color: title-hover-color;
+            }
+        }
+    }
+    & #article > .mdui-card-content{
+        padding-top: 24px;
+    }
+    & .tag-line-space{
+        padding: 12px 0;
+    }
+    & #article > .mdui-card-content > :first-child,
+    & .post-abstract > :first-child{
+        margin-top: 0;
+    }
+    & .page-describe{
+        padding: 10px 0;
+        text-align: left;
+    }
+    & .category-list{
+        margin: 20px 0;
+        & .category-list-item{
+            margin: 5px 0;
+        }
+    }
+    & #article > .mdui-divider{
+        margin: 0 32px;
+    }
+    & #comment .mdui-tab{
+        margin-left: 16px;
+    }
+    & #article > nav{
+        padding: 0 32px;
+        & .post-nav-item.mdui-float-left{
+            padding-left: 0;
+        }
+        & .post-nav-item.mdui-float-right{
+            padding-right: 0;
+        }
+    }
+    & .pagination-nav{
+        padding: 40px 0;
+    }
+    & .post-list-item{
+        margin: 0 32px !important;
+        padding: 32px 0;
+        border-bottom: 1px solid list-divider-color;
+        border-radius: 0;
+        & .post-header{
+            padding: 0;
+            text-align: left;
+        }
+        & .mdui-card-content{
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            padding-bottom: 0;
+        }
+        & .post-readmore-wrap{
+            text-align: left;
+        }
+    }
+    @media screen and (max-width: 1023px){
+        & .post-header{
+            padding-right: 56px;
+        }
+        & .post-list-item .post-header{
+            padding-right: 24px;
+        }
+    }
+    @media screen and (min-width: 1024px){
+        & #main-contain .mdui-card{
+            padding-right: 72px;
+        }
+        & #main-contain #comment{
+            padding-right: 88px !important;
+        }
+        & .mdui-card-menu{
+            top: 35px;
+            right: -38px;
+        }
+    }
     & .mdui-color-theme{
         background-color: theme-bar-color !important;
         color: theme-bar-text-color !important;
@@ -29,9 +147,9 @@
         border-color: primary-accent-color;
     }
     & .mdui-typo a{
-        color: primary-accent-color;
+        color: link-color;
         &::before{
-            background-color: primary-accent-color;
+            background-color: link-color;
         }
         &:hover{
             color: link-hover-color;
@@ -42,8 +160,19 @@
     }
 }
 
+.mdui-theme-primary-pale-sky:not(.mdui-theme-layout-dark) #sidebar{
+    background-color: sidebar-color;
+    & .mdui-list-item,
+    & .mdui-list-item-icon{
+        color: sidebar-text-color;
+    }
+}
+
 /*Dark Mode*/
 .mdui-theme-primary-pale-sky.mdui-theme-layout-dark{
+    & .mdui-card{
+        background-color: #303030;
+    }
     & .mdui-text-color-theme,
     & .mdui-text-color-theme-accent{
         color: dark-accent-text-color !important;

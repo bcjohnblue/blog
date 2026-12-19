@@ -1,14 +1,21 @@
 /*Color Var 颜色变量*/
 //背景颜色
-background-body = #F1F7FB
+background-body = #fff
 background-card = #fff
 //主题栏
-theme-bar-color = #CFE8F8
-theme-bar-text-color = #0C3B5C
+theme-bar-color = #0B6A94
+theme-bar-text-color = #fff
+title-color = #095A7E
+title-hover-color = #063F58
+list-divider-color = #D5E1E8
+//侧边栏
+sidebar-color = #D3E5EF
+sidebar-text-color = #17384A
 //辅助色
-primary-accent-color = #0B6CB0
+primary-accent-color = #0B6A94
 sub-accent-color = primary-accent-color
-link-hover-color = #083A5E
+link-color = #2A72E5
+link-hover-color = #1553B0
 //夜间模式辅助色
 dark-accent-color = #448aff
 dark-accent-text-color = #82b1ff
@@ -63,6 +70,15 @@ tr td,th{
 /* 页脚位置响应 */
 html{
   height:100%;
+  scroll-padding-top: 80px;
+  @media screen and (max-width:599px) {
+    scroll-padding-top: 72px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &.smooth-scroll {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 main{
@@ -87,6 +103,9 @@ main{
 
 
 /* Paginator Style 底部导航栏*/
+.pagination-nav {
+  text-align: center;
+}
 .pagination {
   display: inline-block;
   padding: 0;
@@ -105,7 +124,7 @@ main{
     color: white;
   }
   & a:hover:not(.current) {
-    background-color: white;
+    background-color: rgba(0, 0, 0, .08);
   }
 }
 
