@@ -16,6 +16,7 @@
                     <div class="mdui-list-item-content"><%= __(element) || element%></div>
                 </a>
             <%}%>
+            <% if (theme.night_mode) { %>
             <div class="mdui-list-item mdui-ripple">
                 <div class="mdui-list-item-icon">
                     <i class="iconfont icon-moon"></i>
@@ -25,7 +26,8 @@
                   <input type="checkbox" id="nightmode_switch"/>
                   <i class="mdui-switch-icon"></i>
                 </label>
-            </div>           
+            </div>
+            <% } %>
         </div>
     </div>
 

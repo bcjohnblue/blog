@@ -29,7 +29,7 @@ $$(function () {
 });
 
 /* Dark Mode */
-if (localStorage.getItem('mdui-theme-layout-dark')=='true') {
+if ($$('#nightmode_switch').length && localStorage.getItem('mdui-theme-layout-dark')=='true') {
   $$('body').addClass('mdui-theme-layout-dark');
   $$('#footer').removeClass('mdui-color-theme');
   $$('#nightmode_switch').prop('checked', true);
