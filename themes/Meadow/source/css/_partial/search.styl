@@ -6,7 +6,7 @@
 .search-form {
     width: 100%;
     height: 50px;
-    background-color: primary-accent-color;
+    background-color: theme-bar-color;
 }
 
 .search-form-input {
@@ -19,8 +19,8 @@
     font-size: 15px;
     line-height: normal;
     border-radius: 2px;
-    color: #fff;
-    background: rgba(255, 255, 255, .15);
+    color: theme-bar-text-color;
+    background: rgba(255, 255, 255, .6);
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -29,8 +29,11 @@
     -webkit-transition: all .2s cubic-bezier(.4, 0, .2, 1);
     -o-transition: all .2s cubic-bezier(.4, 0, .2, 1);
     transition: all .2s cubic-bezier(.4, 0, .2, 1);
+    &::placeholder {
+        color: rgba(theme-bar-text-color, .7);
+    }
     &:hover {
-        background: rgba(255, 255, 255, .3);
+        background: rgba(255, 255, 255, .8);
     }
     &:focus {
         color: rgba(0, 0, 0, .87);

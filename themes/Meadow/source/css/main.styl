@@ -1,10 +1,17 @@
 /*Color Var 颜色变量*/
 //背景颜色
-background-body = #d4dcd6
+background-body = #F1F7FB
 background-card = #fff
+//主题栏
+theme-bar-color = #CFE8F8
+theme-bar-text-color = #0C3B5C
 //辅助色
-primary-accent-color = #009688
-sub-accent-color = #4CAF50
+primary-accent-color = #0B6CB0
+sub-accent-color = primary-accent-color
+link-hover-color = #083A5E
+//夜间模式辅助色
+dark-accent-color = #448aff
+dark-accent-text-color = #82b1ff
 
 /*Background Color 背景颜色*/
 body{
@@ -121,6 +128,7 @@ main{
   padding: 1.2em;
 }
 
+@import "_partial/theme"
 @import "_partial/highlight"
 @import "_partial/post"
 @import "_partial/page"

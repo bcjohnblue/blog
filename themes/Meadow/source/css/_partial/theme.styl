@@ -1,0 +1,92 @@
+/*Theme Color 主题色*/
+.mdui-theme-primary-pale-sky{
+    & .mdui-color-theme{
+        background-color: theme-bar-color !important;
+        color: theme-bar-text-color !important;
+    }
+    & .mdui-color-theme-accent{
+        background-color: primary-accent-color !important;
+        color: #fff !important;
+    }
+    & .mdui-text-color-theme,
+    & .mdui-text-color-theme-accent{
+        color: primary-accent-color !important;
+    }
+    & .mdui-tab .mdui-tab-active{
+        color: primary-accent-color;
+    }
+    & .mdui-tab-indicator{
+        background-color: primary-accent-color;
+    }
+    & .mdui-progress{
+        background-color: rgba(primary-accent-color, .2);
+    }
+    & .mdui-progress-determinate,
+    & .mdui-progress-indeterminate{
+        background-color: primary-accent-color;
+    }
+    & .mdui-spinner-layer{
+        border-color: primary-accent-color;
+    }
+    & .mdui-typo a{
+        color: primary-accent-color;
+        &::before{
+            background-color: primary-accent-color;
+        }
+        &:hover{
+            color: link-hover-color;
+            &::before{
+                background-color: link-hover-color;
+            }
+        }
+    }
+}
+
+/*Dark Mode*/
+.mdui-theme-primary-pale-sky.mdui-theme-layout-dark{
+    & .mdui-text-color-theme,
+    & .mdui-text-color-theme-accent{
+        color: dark-accent-text-color !important;
+    }
+    & .mdui-tab .mdui-tab-active{
+        color: dark-accent-text-color;
+    }
+    & .mdui-tab-indicator{
+        background-color: dark-accent-text-color;
+    }
+    & .mdui-typo a{
+        color: dark-accent-color;
+        &::before{
+            background-color: dark-accent-color;
+        }
+    }
+    & .post-readmore{
+        border-color: dark-accent-color;
+        &:hover{
+            border-color: primary-accent-color;
+        }
+    }
+    & .search-form{
+        background-color: primary-accent-color;
+    }
+    & .search-form-input{
+        color: #fff;
+        background: rgba(255, 255, 255, .15);
+        &::placeholder{
+            color: rgba(255, 255, 255, .7);
+        }
+        &:hover{
+            background: rgba(255, 255, 255, .3);
+        }
+        &:focus{
+            color: rgba(0, 0, 0, .87);
+            background: #fff;
+            &::placeholder{
+                color: rgba(0, 0, 0, .54);
+            }
+        }
+    }
+    & .search-result-title{
+        color: dark-accent-text-color;
+    }
+}
