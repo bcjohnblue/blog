@@ -122,7 +122,7 @@ $$
 
 <img src="same-axis.png" width="80%" height="80%">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/11/ellipsoid/same-axis.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/11/ellipsoid/same-axis.py)
 
 ## 旋轉的橢圓
 
@@ -306,14 +306,14 @@ $$
 $(x_1, x_2)$ 座標系
 <img src="rotate-axis-x.png" width="80%" height="80%">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/11/ellipsoid/rotate-axis-x.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/11/ellipsoid/rotate-axis-x.py)
 
 <br />
 
 $(y_1, y_2)$ 座標系
 <img src="rotate-axis-y.png" width="80%" height="80%">
 
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/11/ellipsoid/rotate-axis-y.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/11/ellipsoid/rotate-axis-y.py)
 
 ## 總結
 

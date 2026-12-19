@@ -58,7 +58,7 @@ $$w_{t+1} = w_t - \eta \nabla L(w_t)$$
 梯度 $\nabla L(w)$ 指向函數增長的方向，因此沿著梯度的反方向 $- \nabla L(w)$ 移動就是朝著函數值減小的方向前進，以下圖為例：在 $ x = 8 $ 的點，求得梯度值為 6，而我們希望的是函數值 $f(x)$ 逐步變小，所以需要將當下的 $x$ **減去** 梯度值求得下一步的 $x$
 
 ![](./gradient-descent-slope.png)
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/gradient-descent-slope.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/gradient-descent-slope.py)
 
 ## Gradient descent 的三種變形
 
@@ -293,7 +293,7 @@ $$w_2^{(3)} = 1.86 - 0.1 \cdot \left(-\frac{3.08}{3}\right) = 1.86 + 0.1 \cdot \
 下圖顯示前十步迭代的視覺化影像：
 
 ![](./bgd_animation.gif)
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/gradient-descent-bgd.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/gradient-descent-bgd.py)
 
 ## Stochastic Gradient Descent (SGD) 範例
 
@@ -427,7 +427,7 @@ $$w_2^{(4)} = w_2^{(3)} - \eta \cdot \frac{\partial L}{\partial w_2} = 1.52 - 0.
 下圖顯示前十步迭代的視覺化影像：
 
 ![](./sgd_animation.gif)
-[圖片程式碼](https://github.com/bcjohnblue/python-plot/blob/main/2025/07/gradient/gradient-descent-sgd.py)
+[圖片程式碼](https://github.com/bcjohnblue/blog/blob/main/plots/2025/07/gradient/gradient-descent-sgd.py)
 
 ## Batch Gradient Descent vs Stochastic Gradient Descent (SGD) 比較
 
