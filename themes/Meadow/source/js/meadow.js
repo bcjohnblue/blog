@@ -142,3 +142,9 @@ $$('#search').on('close.mdui.dialog',function () {
 window.addEventListener('load', function () {
   document.documentElement.classList.add('smooth-scroll');
 });
+
+$$('#sidebar').on('open.mdui.drawer close.mdui.drawer', function (e) {
+  if (window.innerWidth >= 1024) {
+    localStorage.setItem('sidebar-closed', e.type === 'close');
+  }
+});

@@ -83,3 +83,9 @@
         </div>
     <% } %>
 </aside>
+<script>
+  if (window.innerWidth >= 1024 && localStorage.getItem('sidebar-closed') === 'true') {
+    document.getElementById('sidebar').classList.add('mdui-drawer-close');
+    document.body.classList.remove('mdui-drawer-body-left');
+  }
+</script>
