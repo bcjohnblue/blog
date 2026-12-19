@@ -18,13 +18,7 @@ $$(function () {
     }
   });
   $$('#gotop').on('click', function (e) {
-    (function animateScroll() {
-      var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-      if (scrollTop !== 0) {
-        window.requestAnimationFrame(animateScroll);
-        window.scrollTo(0, scrollTop - (scrollTop / 5));
-      }
-    })();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
 
@@ -144,3 +138,7 @@ $$('#search').on('close.mdui.dialog',function () {
   $$('.search-form-input').val('');
   $$('.search-result').html('');
 })
+
+window.addEventListener('load', function () {
+  document.documentElement.classList.add('smooth-scroll');
+});
