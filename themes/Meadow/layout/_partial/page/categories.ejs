@@ -1,4 +1,8 @@
-<div class="page-describe">
-    <%=_p('counter.categories',site.categories.length)%>
+<div class="category-grid">
+    <% site.categories.sort('name').each(function (category) { %>
+        <a class="category-card" href="<%- url_for(category.path) %>">
+            <span class="category-card-name"><%= category.name %></span>
+            <span class="category-card-count"><%= _p('counter.category_posts', category.length) %></span>
+        </a>
+    <% }) %>
 </div>
-<%- list_categories() %>

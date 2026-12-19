@@ -31,6 +31,10 @@ sidebar:
   links: 友情連結
 
 counter:
+  category_posts:
+    zero: "0 篇文章"
+    one: "1 篇文章"
+    other: "%d 篇文章"
   tags:
     zero: 暫無標籤
     one: 目前共計 1 個標籤
