@@ -1,9 +1,10 @@
 ---
 title: 關於我
 date: 2023-12-29 22:53:31
+comments: false
 ---
 
-## Hi! I am bcjohn
+## I'm bcjohn!
 
 <a href="https://www.instagram.com/bcjohnblue/">
   <img src="ig.png">
